@@ -62,7 +62,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 
 /* wheel */
 .stat{text-align:center;color:var(--muted);font-size:.9rem;margin-top:6px}
-.wheelwrap{position:relative;width:min(92vw,440px);aspect-ratio:1;margin:12px auto 0;user-select:none}
+.wheelwrap{position:relative;width:min(92vw,440px,max(240px,calc(100dvh - 330px)));aspect-ratio:1;margin:12px auto 0;user-select:none}
 #wheel{width:100%;height:100%;display:block}
 .pointer{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:30px solid var(--ink);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .hub{position:absolute;left:50%;top:50%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid var(--card);background:var(--ink);color:var(--card);font-weight:800;font-size:clamp(.7rem,3.4vw,1rem);cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -107,7 +107,8 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 .stage{display:flex;flex-direction:column;justify-content:center;
   min-height:calc(100vh - 96px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--reserve,0px));
   min-height:calc(100dvh - 96px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--reserve,0px))}
-.stage.cards{--reserve:72px}   /* leaves room for the "Manage" bar to stay visible under the card */
+.stage.cards,.stage.wheelst{--reserve:72px}
+.stage .toggle{justify-content:center}   /* leaves room for the "Manage" bar to stay visible under the card */
 
 /* ================= flashcards ================= */
 /* every card has its own colour; --ca/--cb = this card, --ra = its rgb, --n1*/--n2* = the next two cards peeking out behind */
@@ -225,6 +226,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 
   <!-- ================= WHEEL ================= -->
   <section id="tab-wheel">
+    <div class="stage wheelst">
     <div class="stat" id="wStat"></div>
     <div class="wheelwrap">
       <div class="pointer"></div>
@@ -233,6 +235,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
     </div>
     <button class="go" id="spinBtn">🎡 Spin the wheel</button>
     <label class="toggle"><input type="checkbox" id="elim"> Remove each picked option from the wheel</label>
+    </div>
 
     <div class="panel" id="wDonePanel">
       <div class="panel-h"><h2>Already picked <small id="dCount"></small></h2><button class="btn" id="wRestore">↩ Restore all</button></div>
