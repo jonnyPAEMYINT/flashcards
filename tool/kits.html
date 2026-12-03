@@ -103,6 +103,12 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 .hist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
 .hist span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.82rem;color:var(--muted)}
 
+/* centre the dice / flashcards in the visible screen (between the top and the tab bar) */
+.stage{display:flex;flex-direction:column;justify-content:center;
+  min-height:calc(100vh - 96px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--reserve,0px));
+  min-height:calc(100dvh - 96px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--reserve,0px))}
+.stage.cards{--reserve:72px}   /* leaves room for the "Manage" bar to stay visible under the card */
+
 /* ================= flashcards ================= */
 /* every card has its own colour; --ca/--cb = this card, --ra = its rgb, --n1*/--n2* = the next two cards peeking out behind */
 .cardzone{width:min(100%,440px);margin:0 auto;--ca:#3b6ef0;--cb:#5b3fe0;--ra:59,110,240;--n1a:#7c4dff;--n1b:#c13fd8;--n2a:#e83e8c;--n2b:#b5179e}
@@ -221,6 +227,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 
   <!-- ================= DICE ================= -->
   <section id="tab-dice" class="hidden">
+    <div class="stage">
     <div class="seg" id="diceCount">
       <button data-n="1">⚀ One die</button>
       <button data-n="2">⚀⚁ Two dice</button>
@@ -232,10 +239,12 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
     <div class="total" id="diceTotal"></div>
     <button class="go" id="rollBtn">🎲 Roll</button>
     <div class="hist" id="hist"></div>
+    </div>
   </section>
 
   <!-- ================= CARDS ================= -->
   <section id="tab-cards" class="hidden">
+    <div class="stage cards">
     <div class="cardzone" id="cardzone">
       <div class="deckbar">
         <div class="selwrap"><select id="deckSel" aria-label="Choose deck"></select></div>
@@ -268,6 +277,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
         <button class="pillbtn" id="cDir"></button>
         <button class="round" id="cNext" aria-label="Next card">▶</button>
       </div>
+    </div>
     </div>
 
     <details class="manage-wrap narrow" id="cManage">
