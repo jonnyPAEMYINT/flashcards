@@ -172,6 +172,42 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 .pillbtn{flex:1;min-height:46px;border:2px solid rgba(var(--ra),.45);background:var(--card);border-radius:999px;font-weight:700;font-size:.82rem;cursor:pointer;padding:0 8px;white-space:nowrap}
 .pillbtn:active{transform:scale(.96)}
 
+/* ================= hours calculator ================= */
+.hcard{position:relative;overflow:hidden;margin-top:6px;border-radius:24px;padding:22px 16px 18px;text-align:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.2);
+  background:linear-gradient(150deg,#1fa65a,#0a9bb5 60%,#2563eb);box-shadow:0 14px 30px -14px rgba(10,155,181,.8)}
+.hcard::before{content:"";position:absolute;right:-34px;top:-34px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.16)}
+.hcard::after{content:"";position:absolute;left:-40px;bottom:-60px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hcard>*{position:relative;z-index:1}
+.hcard .lab{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.9;font-weight:700}
+.hcard .big{font-size:clamp(1.9rem,9.5vw,2.8rem);font-weight:800;line-height:1.15;margin:6px 0 10px;text-wrap:balance}
+.hcard .alt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.hcard .alt span{background:rgba(255,255,255,.24);border-radius:99px;padding:3px 12px;font-size:.85rem;font-weight:700;text-shadow:none}
+.hcard .lapnow{margin-top:10px;font-size:.85rem;opacity:.95;min-height:1.2em}
+.hcard.pop{animation:pop .3s ease-out}
+.hin{display:flex;gap:8px;margin-top:14px}
+.hin input{flex:1;font-size:20px;font-weight:700;padding:12px 14px;border-radius:14px;width:0}
+.hin .add{flex:none;width:84px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.05rem;cursor:pointer}
+.hin .add:active{transform:scale(.96)}
+.hprev{min-height:1.4em;font-size:.85rem;color:var(--muted);margin:6px 4px 2px}
+.hprev.err{color:var(--bad);font-weight:600}
+.hchips{display:flex;gap:6px;margin:6px 0}
+.hchips button{flex:1;min-height:40px;border:2px solid var(--line);background:var(--card);border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer}
+.hmode{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin:8px 0 2px}
+.hmode .seg{flex:1;margin:0}
+.hmode .seg button{min-height:36px;font-size:.82rem;border-radius:10px}
+.hnote{font-size:.78rem;color:var(--muted);margin:4px 2px 0}
+.hacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.hacts .btn{min-height:46px}
+.hlog{margin-top:12px}
+.hrow{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:6px}
+.hrow .t{flex:1;min-width:0}
+.hrow .t b{display:block;font-size:1rem}
+.hrow .t small{color:var(--muted);font-size:.78rem}
+.hrow .run{color:var(--muted);font-size:.82rem;text-align:right;white-space:nowrap}
+.hrow .icon{width:34px;min-height:34px;font-size:.85rem}
+.hrow.lap{background:linear-gradient(135deg,rgba(31,166,90,.16),rgba(37,99,235,.16));border-color:rgba(10,155,181,.55)}
+.hmeta{color:var(--muted);font-size:.85rem;text-align:center;margin-top:10px}
+
 .langrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .langrow label{font-size:.78rem;color:var(--muted);font-weight:600;display:block}
 .langrow select{width:100%;margin-top:3px}
@@ -316,12 +352,54 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
       </div>
     </details>
   </section>
+
+  <!-- ================= HOURS ================= -->
+  <section id="tab-hours" class="hidden">
+    <div class="hcard" id="hCard">
+      <div class="lab">Total time</div>
+      <div class="big" id="hBig">0 minutes</div>
+      <div class="alt" id="hAlt"></div>
+      <div class="lapnow" id="hLapNow"></div>
+    </div>
+
+    <div class="hin">
+      <input id="hIn" inputmode="decimal" enterkeyhint="done" placeholder="1   45   1:45   1h30" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Time to add">
+      <button class="add" id="hAdd">＋ Add</button>
+    </div>
+    <div class="hprev" id="hPrev"></div>
+    <div class="hchips" id="hChips">
+      <button data-i="h" aria-label="hours">h</button>
+      <button data-i="m" aria-label="minutes">m</button>
+      <button data-i=":" aria-label="colon">:</button>
+      <button data-i="-" aria-label="subtract">−</button>
+    </div>
+    <div class="hmode">
+      <span>Plain numbers are</span>
+      <div class="seg" id="hMode">
+        <button data-m="auto">Auto</button>
+        <button data-m="h">Hours</button>
+        <button data-m="m">Minutes</button>
+      </div>
+    </div>
+    <div class="hnote" id="hNote"></div>
+
+    <div class="hacts">
+      <button class="btn" id="hUndo">↩ Undo</button>
+      <button class="btn" id="hLap">🏁 Lap</button>
+      <button class="btn danger" id="hReset">⟲ Reset</button>
+    </div>
+
+    <label class="toggle"><input type="checkbox" id="hShow"> Show history</label>
+    <div class="hlog" id="hLog"></div>
+    <div class="actions" id="hCopyWrap" style="justify-content:center"><button class="btn" id="hCopy">📋 Copy history</button></div>
+  </section>
 </div>
 
 <nav class="tabs"><div class="in">
   <button class="tab-btn" data-t="wheel"><span>🎡</span>Wheel</button>
   <button class="tab-btn" data-t="dice"><span>🎲</span>Dice</button>
   <button class="tab-btn" data-t="cards"><span>🃏</span>Cards</button>
+  <button class="tab-btn" data-t="hours"><span>⏱️</span>Hours</button>
 </div></nav>
 
 <div class="modal hidden" id="resModal">
@@ -425,7 +503,7 @@ const saveAll = () => { save('tk_prefs', prefs); save('tk_wheel', items); save('
 function showTab(t){
   prefs.tab = t; save('tk_prefs', prefs);
   document.body.dataset.tab = t;
-  ['wheel','dice','cards'].forEach(n => $('tab-' + n).classList.toggle('hidden', n !== t));
+  ['wheel','dice','cards','hours'].forEach(n => $('tab-' + n).classList.toggle('hidden', n !== t));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   window.scrollTo(0, 0);
   if (t === 'wheel') requestAnimationFrame(drawWheel);
@@ -804,10 +882,155 @@ document.addEventListener('keydown', e => {
   else if (e.key === ' ') { e.preventDefault(); flip(); }
 });
 
+// =====================================================================
+//  HOURS CALCULATOR
+// =====================================================================
+const hs = Object.assign({mode:'auto', show:true, log:[]}, load('tk_hours', {}));
+if (!Array.isArray(hs.log)) hs.log = [];
+const hSave = () => save('tk_hours', hs);
+
+function fmtDur(min){                      // 1 hour 45 minutes
+  const neg = min < 0, t = Math.round(Math.abs(min)), h = Math.floor(t / 60), m = t % 60, p = [];
+  if (h) p.push(`${h} ${h === 1 ? 'hour' : 'hours'}`);
+  if (m || !h) p.push(`${m} ${m === 1 ? 'minute' : 'minutes'}`);
+  return (neg && t ? '−' : '') + p.join(' ');
+}
+function fmtShort(min){                    // 1 h 45 min
+  const neg = min < 0, t = Math.round(Math.abs(min)), h = Math.floor(t / 60), m = t % 60, p = [];
+  if (h) p.push(h + ' h');
+  if (m || !h) p.push(m + ' min');
+  return (neg && t ? '− ' : '') + p.join(' ');
+}
+function fmtHM(min){                       // 1:45
+  const neg = min < 0, t = Math.round(Math.abs(min));
+  return (neg && t ? '−' : '') + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+}
+
+// understands: 1 · 45 · 1.5 · 1:45 · 1h30 · 1h 30m · 45m · "1 45" · -15 (subtract)
+function parseTime(str, mode){
+  let s = String(str).trim().toLowerCase().replace(/,/g, '.').replace(/[−–]/g, '-');
+  if (!s) return null;
+  let sign = 1;
+  if (s[0] === '-') { sign = -1; s = s.slice(1).trim(); } else if (s[0] === '+') s = s.slice(1).trim();
+  if (!s) return null;
+  let m = s.match(/^(\d+):(\d{1,2})$/);
+  if (m) return sign * (+m[1] * 60 + +m[2]);
+  const re = /(\d+(?:\.\d+)?|\.\d+)\s*(hours?|hrs?|h|minutes?|mins?|m)?/g;
+  if (s.replace(re, '').replace(/\band\b|[\s+;&]/g, '')) return null;     // something unreadable is left
+  const toks = []; let mt;
+  re.lastIndex = 0;
+  while ((mt = re.exec(s)) !== null) { if (!mt[0]) { re.lastIndex++; continue; } toks.push([parseFloat(mt[1]), mt[2]]); }
+  if (!toks.length) return null;
+  let total = 0, prev = '';
+  toks.forEach(([v, u], i) => {
+    let unit = u ? (u[0] === 'h' ? 'h' : 'm') : '';
+    if (!unit) unit = (i > 0 && prev === 'h') ? 'm' : (mode === 'h' ? 'h' : mode === 'm' ? 'm' : (v <= 12 ? 'h' : 'm'));   // "1 45" and "1h30" → minutes after hours
+    total += unit === 'h' ? v * 60 : v; prev = unit;
+  });
+  return sign * total;
+}
+
+function hCompute(){
+  let total = 0, lapSum = 0, lapNo = 0, entries = 0; const rows = [];
+  hs.log.forEach(it => {
+    if (it.type === 'e') { total += it.min; lapSum += it.min; entries++; rows.push({it, run:total}); }
+    else { lapNo++; rows.push({it, lapMin:lapSum, total, n:lapNo}); lapSum = 0; }
+  });
+  return {total, lapSum, lapNo, entries, rows};
+}
+
+function hRender(pop){
+  const c = hCompute();
+  $('hBig').textContent = fmtDur(c.total);
+  const dec = Math.round(c.total / 60 * 100) / 100;
+  $('hAlt').innerHTML = `<span>${fmtHM(c.total)}</span><span>${dec} h</span><span>${Math.round(c.total)} min</span>`;
+  $('hLapNow').textContent = c.lapNo ? `Lap ${c.lapNo + 1} so far: ${fmtShort(c.lapSum)}` : '';
+  if (pop) { const k = $('hCard'); k.classList.remove('pop'); void k.offsetWidth; k.classList.add('pop'); }
+
+  document.querySelectorAll('#hMode button').forEach(b => b.classList.toggle('on', b.dataset.m === hs.mode));
+  $('hNote').textContent = hs.mode === 'auto' ? 'Auto: 12 or less counts as hours, more than 12 as minutes. Also try 1:45 · 1h30 · 45m · 1.5'
+    : hs.mode === 'h' ? 'Plain numbers are hours. Add m for minutes, e.g. 45m or 1:45'
+    : 'Plain numbers are minutes. Add h for hours, e.g. 2h or 1:45';
+  $('hShow').checked = !!hs.show;
+
+  if (hs.show) {
+    $('hLog').innerHTML = c.rows.length ? c.rows.slice().reverse().map(r => r.it.type === 'e'
+      ? `<div class="hrow" data-id="${r.it.id}"><div class="t"><b>${r.it.min < 0 ? '' : '+ '}${fmtShort(r.it.min)}</b><small>typed “${esc(r.it.text)}”</small></div><div class="run">Σ ${fmtShort(r.run)}</div><button class="icon x" aria-label="Remove">✕</button></div>`
+      : `<div class="hrow lap" data-id="${r.it.id}"><div class="t"><b>🏁 Lap ${r.n}</b><small>${fmtShort(r.lapMin)} this lap</small></div><div class="run">Σ ${fmtShort(r.total)}</div><button class="icon x" aria-label="Remove lap">✕</button></div>`
+    ).join('') : '<p class="empty">No entries yet. Type a time above and press Enter.</p>';
+  } else {
+    $('hLog').innerHTML = `<p class="hmeta">History hidden · ${c.entries} ${c.entries === 1 ? 'entry' : 'entries'}${c.lapNo ? ` · ${c.lapNo} ${c.lapNo === 1 ? 'lap' : 'laps'}` : ''}</p>`;
+  }
+  $('hCopyWrap').classList.toggle('hidden', !hs.show || !c.rows.length);
+}
+
+function hPreview(){
+  const v = $('hIn').value, p = $('hPrev');
+  p.classList.remove('err');
+  if (!v.trim()) { p.textContent = ''; return; }
+  const min = parseTime(v, hs.mode);
+  p.textContent = min === null ? 'Not a time yet…' : `→ ${min < 0 ? 'subtract ' : 'add '}${fmtDur(Math.abs(min))}`;
+}
+
+function hAdd(){
+  const raw = $('hIn').value, min = parseTime(raw, hs.mode);
+  if (min === null) {
+    $('hPrev').textContent = 'Can’t read that. Try 1, 45, 1:45 or 1h30'; $('hPrev').classList.add('err');
+    const i = $('hIn'); i.classList.remove('shake'); return;
+  }
+  hs.log.push({id:uid(), type:'e', min, text:raw.trim()});
+  hSave(); $('hIn').value = ''; hPreview(); hRender(true); vib();
+  $('hIn').focus();
+}
+
+$('hAdd').addEventListener('click', hAdd);
+$('hIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); hAdd(); } });
+$('hIn').addEventListener('input', hPreview);
+$('hChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = $('hIn'), ch = b.dataset.i;
+  if (ch === '-') { i.value = i.value.trim().startsWith('-') ? i.value.trim().slice(1) : '-' + i.value.trim(); }
+  else {
+    const s = i.selectionStart ?? i.value.length, en = i.selectionEnd ?? i.value.length;
+    i.value = i.value.slice(0, s) + ch + i.value.slice(en);
+    try { i.setSelectionRange(s + 1, s + 1); } catch(err) {}
+  }
+  i.focus(); hPreview();
+});
+$('hMode').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  hs.mode = b.dataset.m; hSave(); hRender(); hPreview();
+});
+$('hShow').addEventListener('change', e => { hs.show = e.target.checked; hSave(); hRender(); });
+$('hUndo').addEventListener('click', () => {
+  if (!hs.log.length) { toast('Nothing to undo'); return; }
+  hs.log.pop(); hSave(); hRender();
+});
+$('hLap').addEventListener('click', () => {
+  const last = hs.log[hs.log.length - 1];
+  if (!last || last.type === 'l') { toast('Add a time first, then tap Lap'); return; }
+  hs.log.push({id:uid(), type:'l'}); hSave(); hRender(true); vib();
+});
+armed($('hReset'), '⟲ Reset', () => { hs.log = []; hSave(); hRender(); toast('Cleared'); });
+$('hLog').addEventListener('click', e => {
+  const x = e.target.closest('.x'); if (!x) return;
+  const id = x.closest('.hrow').dataset.id;
+  hs.log = hs.log.filter(it => it.id !== id); hSave(); hRender();
+});
+$('hCopy').addEventListener('click', () => {
+  const c = hCompute();
+  const lines = c.rows.map(r => r.it.type === 'e'
+    ? `${r.it.min < 0 ? '' : '+ '}${fmtShort(r.it.min)}  (total ${fmtShort(r.run)})`
+    : `--- Lap ${r.n}: ${fmtShort(r.lapMin)} | total ${fmtShort(r.total)} ---`);
+  lines.push(`Total: ${fmtDur(c.total)}`);
+  copyText(lines.join('\n'));
+});
+
 // ---------- start ----------
+hRender();
 fillLangSelects();
 renderWheelUI(); renderDeckUI(); renderCardList(); renderCard();
-showTab(['wheel','dice','cards'].includes(prefs.tab) ? prefs.tab : 'wheel');
+showTab(['wheel','dice','cards','hours'].includes(prefs.tab) ? prefs.tab : 'wheel');
 try { hasTTS && speechSynthesis.getVoices(); } catch(e) {}
 </script>
 </body>
