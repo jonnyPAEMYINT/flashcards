@@ -8,23 +8,23 @@
 :root{
   --bg:#f4f1ea;--card:#ffffff;--ink:#1d2433;--muted:#6b7385;--line:#e2ddd0;
   --accent:#2f5bea;--accent-ink:#fff;--good:#1c8a4f;--goodbg:#e3f5ea;--bad:#c2372f;--badbg:#fbe8e6;
-  --fa:#ffffff;--fb:#f6f1e3;--dot:rgba(29,36,51,.07);--ba:#3b5bdb;--bb:#7048e8;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#14171f;--card:#1e2330;--ink:#eef0f6;--muted:#9aa2b6;--line:#2c3345;
-  --accent:#7b9bff;--accent-ink:#0f1320;--good:#5fd18f;--goodbg:#173026;--bad:#ff8a80;--badbg:#3a1d1d;
-  --fa:#272e42;--fb:#1b2131;--dot:rgba(255,255,255,.06);--ba:#4c63d9;--bb:#7a56e0;}
+  --accent:#7b9bff;--accent-ink:#0f1320;--good:#5fd18f;--goodbg:#173026;--bad:#ff8a80;--badbg:#3a1d1d;}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
-body[data-tab="cards"]{background:radial-gradient(120% 55% at 50% -8%, rgba(112,72,232,.16), transparent 62%), var(--bg)}
+body[data-tab="cards"]{background:
+  radial-gradient(90% 40% at 100% -5%, rgba(232,62,140,.14), transparent 65%),
+  radial-gradient(90% 40% at 0% -5%, rgba(59,110,240,.16), transparent 65%), var(--bg)}
 .app{width:100%;max-width:560px;padding:max(12px,env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom))}
 .hidden{display:none!important}
 h2{font-size:1.05rem;margin:0}
 button{font:inherit;color:inherit}
-input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;outline:none}
-input:focus,textarea:focus{border-color:var(--accent)}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 textarea{width:100%;resize:vertical;min-height:90px}
 
 /* bottom tabs */
@@ -54,7 +54,8 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 .manage-wrap>summary::-webkit-details-marker{display:none}
 .manage-wrap>summary::after{content:"＋";font-size:1.15rem;color:var(--accent);font-weight:800}
 .manage-wrap[open]>summary::after{content:"−"}
-.manage-wrap .panel{margin-top:8px}
+.manage-wrap .panel{margin-top:8px;background:var(--bg)}
+.manage-wrap.narrow{max-width:440px;margin-left:auto;margin-right:auto}
 .disabled{pointer-events:none;opacity:.55}
 .toggle{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:.92rem;cursor:pointer}
 .toggle input{width:22px;height:22px;accent-color:var(--accent)}
@@ -103,16 +104,20 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 .hist span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.82rem;color:var(--muted)}
 
 /* ================= flashcards ================= */
-.chead{display:flex;justify-content:center;margin:2px 0 8px}
-.cpill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 16px;font-weight:700;font-size:.85rem;letter-spacing:.04em}
-.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 6px 16px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ba),var(--bb));width:0;border-radius:99px;transition:width .3s}
+/* every card has its own colour; --ca/--cb = this card, --ra = its rgb, --n1*/--n2* = the next two cards peeking out behind */
+.cardzone{width:min(100%,440px);margin:0 auto;--ca:#3b6ef0;--cb:#5b3fe0;--ra:59,110,240;--n1a:#7c4dff;--n1b:#c13fd8;--n2a:#e83e8c;--n2b:#b5179e}
+.deckbar{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.selwrap{position:relative;flex:1;min-width:0}
+.selwrap select{appearance:none;-webkit-appearance:none;width:100%;font-weight:700;background:var(--card);border-radius:999px;padding:8px 38px 8px 16px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.selwrap::after{content:"▾";position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
+.cpill{flex:none;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 2px 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ca),var(--cb));width:0;border-radius:99px;transition:width .3s}
 
-/* big card sized to the screen (iPhone 12 mini friendly) with a deck stacked behind it */
-.deck{position:relative;height:clamp(330px,calc(100dvh - 285px),600px);margin:0 4px 20px}
-.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:28px;background:var(--card);border:2px solid var(--line);z-index:0}
-.deck::before{transform:translateY(16px) scale(.9);opacity:.5}
-.deck::after{transform:translateY(8px) scale(.95);opacity:.85}
+.deck{position:relative;height:clamp(230px,38dvh,320px);margin:0 0 24px}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:26px;z-index:0}
+.deck::before{background:linear-gradient(150deg,var(--n2a),var(--n2b));transform:translateY(15px) scale(.88);opacity:.5}
+.deck::after{background:linear-gradient(150deg,var(--n1a),var(--n1b));transform:translateY(8px) scale(.94);opacity:.8}
 .deck.single::before,.deck.single::after{display:none}
 
 .flipwrap{position:absolute;inset:0;z-index:1;perspective:1400px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -121,36 +126,50 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 .inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}
 .flipwrap.flip .inner{transform:rotateY(180deg)}
 
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px 56px;text-align:center;overflow:hidden}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 18px 42px;text-align:center;overflow:hidden}
 .face.front{
-  background:radial-gradient(circle at 1px 1px,var(--dot) 1.2px,transparent 1.6px) 0 0/20px 20px, linear-gradient(160deg,var(--fa),var(--fb));
-  border:2px solid var(--line);box-shadow:0 14px 30px -12px rgba(30,40,80,.35), 0 3px 0 var(--line);color:var(--ink)
+  background:
+    radial-gradient(circle at 92% 8%, rgba(var(--ra),.28) 0 62px, transparent 63px),
+    radial-gradient(circle at 4% 104%, rgba(var(--ra),.2) 0 90px, transparent 91px),
+    linear-gradient(160deg, rgba(var(--ra),.1), rgba(var(--ra),.03)), var(--card);
+  border:2px solid rgba(var(--ra),.5);
+  box-shadow:0 14px 28px -14px rgba(var(--ra),.7);color:var(--ink)
 }
 .face.back{
-  transform:rotateY(180deg);color:#fff;
-  background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.12) 1.2px,transparent 1.6px) 0 0/20px 20px, linear-gradient(150deg,var(--ba),var(--bb));
-  border:2px solid rgba(255,255,255,.18);box-shadow:0 14px 34px -10px rgba(80,60,200,.55)
+  transform:rotateY(180deg);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255,255,255,.2) 0 62px, transparent 63px),
+    radial-gradient(circle at 4% 104%, rgba(255,255,255,.14) 0 90px, transparent 91px),
+    linear-gradient(150deg,var(--ca),var(--cb));
+  border:2px solid rgba(255,255,255,.25);
+  box-shadow:0 14px 28px -12px rgba(var(--ra),.8)
 }
-.face .txt{font-size:clamp(2rem,10.5vw,3.4rem);font-weight:800;line-height:1.15;overflow-wrap:anywhere;text-wrap:balance;max-height:100%}
-.chip{position:absolute;top:18px;left:50%;transform:translateX(-50%);padding:4px 14px;border-radius:99px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.face .txt{font-size:clamp(1.7rem,8.2vw,2.7rem);font-weight:800;line-height:1.18;overflow-wrap:anywhere;text-wrap:balance;max-height:100%}
+.face .txt[data-len="m"]{font-size:clamp(1.3rem,6vw,2rem)}
+.face .txt[data-len="l"]{font-size:clamp(1.05rem,4.7vw,1.45rem);line-height:1.3}
+.chip{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:4px 14px;border-radius:99px;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-shadow:none}
 .chip:empty{display:none}
-.front .chip{background:rgba(120,120,140,.14);color:var(--muted)}
-.back .chip{background:rgba(255,255,255,.22);color:#fff}
-.tapnote{position:absolute;bottom:18px;left:0;right:0;font-size:.8rem;opacity:.7}
+.front .chip{background:rgba(var(--ra),.16);color:var(--ca)}
+.back .chip{background:rgba(255,255,255,.24);color:#fff}
+.tapnote{position:absolute;bottom:12px;left:0;right:0;font-size:.76rem;opacity:.75;text-shadow:none}
 .front .tapnote{color:var(--muted)}
-.say{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;font-size:1.15rem;cursor:pointer;z-index:2}
-.front .say{background:var(--bg);border:2px solid var(--line)}
-.back .say{background:rgba(255,255,255,.22)}
-/* der / die / das colour badges */
-.art{display:inline-block;vertical-align:middle;font-size:.4em;font-weight:800;letter-spacing:.04em;padding:.25em .8em;margin-right:.55em;border-radius:99px;color:#fff;border:2px solid rgba(255,255,255,.85);transform:translateY(-.1em)}
-.art.der{background:#3e63dd}.art.die{background:#e5484d}.art.das{background:#30a46c}
+.say{position:absolute;top:8px;right:10px;width:40px;height:40px;border-radius:50%;border:0;font-size:1.05rem;cursor:pointer;z-index:2;text-shadow:none}
+.front .say{background:rgba(var(--ra),.16)}
+.back .say{background:rgba(255,255,255,.24)}
+/* article colour badges (gender): m blue · f red · n green · common purple · plural amber */
+.art{display:inline-block;vertical-align:middle;font-size:.4em;font-weight:800;letter-spacing:.04em;padding:.25em .8em;margin-right:.55em;border-radius:99px;color:#fff;border:2px solid rgba(255,255,255,.85);transform:translateY(-.1em);text-shadow:none}
+.art.g-m{background:#3e63dd}.art.g-f{background:#e5484d}.art.g-n{background:#30a46c}.art.g-c{background:#8e4ec6}.art.g-p{background:#d98a00}
 
 .ctrl{display:flex;gap:8px;align-items:center}
-.round{width:60px;height:60px;flex:none;border-radius:50%;border:0;background:linear-gradient(135deg,var(--ba),var(--bb));color:#fff;font-size:1.25rem;cursor:pointer;box-shadow:0 6px 16px -4px rgba(80,60,200,.55)}
+.round{width:54px;height:54px;flex:none;border-radius:50%;border:0;background:linear-gradient(135deg,var(--ca),var(--cb));color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 6px 14px -4px rgba(var(--ra),.7)}
 .round:active{transform:scale(.93)}
-.pillbtn{flex:1;min-height:48px;border:2px solid var(--line);background:var(--card);border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer;padding:0 8px;white-space:nowrap}
+.pillbtn{flex:1;min-height:46px;border:2px solid rgba(var(--ra),.45);background:var(--card);border-radius:999px;font-weight:700;font-size:.82rem;cursor:pointer;padding:0 8px;white-space:nowrap}
 .pillbtn:active{transform:scale(.96)}
 
+.langrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.langrow label{font-size:.78rem;color:var(--muted);font-weight:600;display:block}
+.langrow select{width:100%;margin-top:3px}
+#dName{width:100%}
 .row2{display:flex;gap:6px;margin-bottom:8px;align-items:center}
 .row2 input{flex:1;width:0}
 
@@ -217,54 +236,73 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 
   <!-- ================= CARDS ================= -->
   <section id="tab-cards" class="hidden">
-    <div class="chead"><span class="cpill" id="cCount"></span></div>
-    <div class="bar"><i id="cBar"></i></div>
+    <div class="cardzone" id="cardzone">
+      <div class="deckbar">
+        <div class="selwrap"><select id="deckSel" aria-label="Choose deck"></select></div>
+        <span class="cpill" id="cCount"></span>
+      </div>
+      <div class="bar"><i id="cBar"></i></div>
 
-    <div class="deck" id="deck">
-      <div class="flipwrap" id="flip">
-        <div class="inner">
-          <div class="face front">
-            <span class="chip" id="fLab"></span>
-            <button class="say hidden" id="fSay" aria-label="Hear the German word">🔊</button>
-            <div class="txt" id="fTxt"></div>
-            <div class="tapnote">↻ tap to flip</div>
-          </div>
-          <div class="face back">
-            <span class="chip" id="bLab"></span>
-            <button class="say hidden" id="bSay" aria-label="Hear the German word">🔊</button>
-            <div class="txt" id="bTxt"></div>
-            <div class="tapnote">swipe for the next card</div>
+      <div class="deck" id="deck">
+        <div class="flipwrap" id="flip">
+          <div class="inner">
+            <div class="face front">
+              <span class="chip" id="fLab"></span>
+              <button class="say hidden" id="fSay" aria-label="Hear this word">🔊</button>
+              <div class="txt" id="fTxt"></div>
+              <div class="tapnote">↻ tap to flip</div>
+            </div>
+            <div class="face back">
+              <span class="chip" id="bLab"></span>
+              <button class="say hidden" id="bSay" aria-label="Hear this word">🔊</button>
+              <div class="txt" id="bTxt"></div>
+              <div class="tapnote">swipe for the next card</div>
+            </div>
           </div>
         </div>
       </div>
+
+      <div class="ctrl">
+        <button class="round" id="cPrev" aria-label="Previous card">◀</button>
+        <button class="pillbtn" id="cShuf">🔀 Shuffle</button>
+        <button class="pillbtn" id="cDir"></button>
+        <button class="round" id="cNext" aria-label="Next card">▶</button>
+      </div>
     </div>
 
-    <div class="ctrl">
-      <button class="round" id="cPrev" aria-label="Previous card">◀</button>
-      <button class="pillbtn" id="cShuf">🔀 Shuffle</button>
-      <button class="pillbtn" id="cDir"></button>
-      <button class="round" id="cNext" aria-label="Next card">▶</button>
-    </div>
+    <details class="manage-wrap narrow" id="cManage">
+      <summary>⚙️ Manage decks &amp; cards <small id="cTotal"></small></summary>
 
-    <details class="manage-wrap" id="cManage">
-      <summary>⚙️ Manage flashcards <small id="cTotal"></small></summary>
       <div class="panel">
-      <div class="panel-h"><h2>Card list</h2></div>
-      <div class="row2">
-        <input id="cNewEn" placeholder="English" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <input id="cNewDe" placeholder="Deutsch" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
-        <button class="icon" id="cAdd" aria-label="Add card" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">＋</button>
+        <div class="panel-h"><h2>Deck</h2></div>
+        <input id="dName" placeholder="Deck name (e.g. French A1 – Food)" autocomplete="off" spellcheck="false">
+        <div class="langrow">
+          <label>Shown first<select id="dFrom"></select></label>
+          <label>Language you are learning<select id="dTo"></select></label>
+        </div>
+        <div class="actions">
+          <button class="btn" id="dNew">＋ New deck</button>
+          <button class="btn danger" id="dDel">Delete deck</button>
+        </div>
       </div>
-      <div id="cList"></div>
-      <details>
-        <summary>Add many at once</summary>
-        <textarea id="cBulk" placeholder="One card per line:&#10;the house = das Haus&#10;to live = wohnen"></textarea>
-        <div class="actions"><button class="btn" id="cBulkAdd">Add lines</button></div>
-      </details>
-      <div class="actions">
-        <button class="btn" id="cCopy">📋 Copy list</button>
-        <button class="btn danger" id="cClear">Delete all</button>
-      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>Cards</h2></div>
+        <div class="row2">
+          <input id="cNewP" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <input id="cNewL" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+          <button class="icon" id="cAdd" aria-label="Add card" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">＋</button>
+        </div>
+        <div id="cList"></div>
+        <details>
+          <summary>Add many at once</summary>
+          <textarea id="cBulk" placeholder="One card per line:&#10;the house = la maison&#10;to live = habiter"></textarea>
+          <div class="actions"><button class="btn" id="cBulkAdd">Add lines</button></div>
+        </details>
+        <div class="actions">
+          <button class="btn" id="cCopy">📋 Copy list</button>
+          <button class="btn danger" id="cClear">Delete all cards</button>
+        </div>
       </div>
     </details>
   </section>
@@ -301,12 +339,34 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 const vib = () => { try { navigator.vibrate && navigator.vibrate(25); } catch(e) {} };
 const hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 
-function speak(text){
+// languages: [name, speech code, short label]
+const LANGS = [
+  ['English','en-US','EN'],['German','de-DE','DE'],['French','fr-FR','FR'],['Spanish','es-ES','ES'],['Italian','it-IT','IT'],
+  ['Portuguese','pt-PT','PT'],['Dutch','nl-NL','NL'],['Russian','ru-RU','RU'],['Turkish','tr-TR','TR'],['Arabic','ar-SA','AR'],
+  ['Hindi','hi-IN','HI'],['Chinese','zh-CN','ZH'],['Japanese','ja-JP','JA'],['Korean','ko-KR','KO'],['Thai','th-TH','TH'],
+  ['Vietnamese','vi-VN','VI'],['Indonesian','id-ID','ID'],['Burmese','my-MM','MY']
+];
+const L = name => LANGS.find(l => l[0] === name) || [name, '', String(name).slice(0, 2).toUpperCase()];
+
+// articles that get a colour badge (m / f / n / c = common / p = plural)
+const ARTS = {
+  German:{der:'m',die:'f',das:'n'},
+  French:{le:'m',la:'f',les:'p',un:'m',une:'f'},
+  Spanish:{el:'m',la:'f',los:'m',las:'f',un:'m',una:'f'},
+  Italian:{il:'m',lo:'m',la:'f',i:'m',gli:'m',le:'f',un:'m',una:'f'},
+  Portuguese:{o:'m',a:'f',os:'m',as:'f',um:'m',uma:'f'},
+  Dutch:{de:'c',het:'n'}
+};
+
+function speak(text, code){
   if (!hasTTS || !text) return;
+  code = code || L(D().to)[1];
+  if (!code) return;
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = .9;
-    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('de'));
+    const u = new SpeechSynthesisUtterance(text); u.lang = code; u.rate = .9;
+    const pre = code.slice(0, 2).toLowerCase();
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(pre));
     if (v) u.voice = v;
     speechSynthesis.speak(u);
   } catch(e) {}
@@ -335,10 +395,21 @@ function armed(btn, label, fn){
 const prefs = Object.assign({tab:'wheel', elim:true, dice:2, dir:'en'}, load('tk_prefs', {}));
 let items = load('tk_wheel', null) || ['wohnen','heißen','leben','sprechen','kommen','machen','lernen','arbeiten'].map(text => ({id:uid(), text}));
 let done  = load('tk_done', []);
-let cards = load('tk_cards', null) || [
-  ['the house','das Haus'],['to live','wohnen'],['the friend','der Freund'],['thank you','danke'],['good morning','guten Morgen'],['the water','das Wasser']
-].map(([en, de]) => ({id:uid(), en, de}));
-const saveAll = () => { save('tk_prefs', prefs); save('tk_wheel', items); save('tk_done', done); save('tk_cards', cards); };
+
+// decks: {id, name, from, to, rev, cards:[{id, p (shown first), l (learning language)}]}
+let store = load('tk_decks', null);
+if (!store || !Array.isArray(store.decks) || !store.decks.length) {
+  const mk = pairs => pairs.map(([p, l]) => ({id:uid(), p, l}));
+  const old = load('tk_cards', null);                                  // migrate cards saved by the earlier German-only version
+  store = old && old.length
+    ? {active:'d1', decks:[{id:'d1', name:'German', from:'English', to:'German', rev: prefs.dir === 'de', cards: old.map(c => ({id:c.id, p:c.en, l:c.de}))}]}
+    : {active:'d1', decks:[
+        {id:'d1', name:'German basics', from:'English', to:'German', rev:false, cards: mk([['the house','das Haus'],['to live','wohnen'],['the friend','der Freund'],['thank you','danke'],['good morning','guten Morgen'],['the water','das Wasser']])},
+        {id:'d2', name:'French basics', from:'English', to:'French', rev:false, cards: mk([['the house','la maison'],['the book','le livre'],['to live','habiter'],['thank you','merci'],['good morning','bonjour'],['the water','l’eau']])}
+      ]};
+}
+const D = () => store.decks.find(d => d.id === store.active) || store.decks[0];
+const saveAll = () => { save('tk_prefs', prefs); save('tk_wheel', items); save('tk_done', done); save('tk_decks', store); };
 
 // ---------- tabs ----------
 function showTab(t){
@@ -495,7 +566,7 @@ $('spinBtn').addEventListener('click', spin);
 $('hub').addEventListener('click', spin);
 $('resOk').addEventListener('click', () => $('resModal').classList.add('hidden'));
 $('resRestore').addEventListener('click', () => { restoreAll(); $('resModal').classList.add('hidden'); });
-$('resSay').addEventListener('click', () => speak($('resText').textContent));
+$('resSay').addEventListener('click', () => speak($('resText').textContent));   // spoken in the active deck's learning language
 $('resModal').addEventListener('click', e => { if (e.target === $('resModal')) $('resModal').classList.add('hidden'); });
 window.addEventListener('resize', () => { if (!$('tab-wheel').classList.contains('hidden')) drawWheel(); });
 
@@ -546,109 +617,160 @@ $('diceCount').addEventListener('click', e => {
 setDie('die1', 5); setDie('die2', 2); renderDiceMode();
 
 // =====================================================================
-//  FLASHCARDS
+//  FLASHCARDS (decks for any language pair)
 // =====================================================================
-let deck = cards.slice(), idx = 0, flipped = false;
+const PALETTE = [   // [from, to, "r,g,b" of from]
+  ['#f4584f','#e0306e','244,88,79'],
+  ['#f27a1a','#e8452c','242,122,26'],
+  ['#1fa65a','#0f8a78','31,166,90'],
+  ['#0a9bb5','#2563eb','10,155,181'],
+  ['#3b6ef0','#5b3fe0','59,110,240'],
+  ['#7c4dff','#c13fd8','124,77,255'],
+  ['#e83e8c','#b5179e','232,62,140'],
+  ['#d98a00','#b45309','217,138,0']
+];
+let queue = D().cards.slice(), idx = 0, flipped = false;
 
-// "der Freund" → coloured article badge (der = blue, die = red, das = green)
-function deHTML(t){
-  const m = String(t).match(/^(der|die|das)\s+(.+)$/i);
-  if (!m) return esc(t);
-  const a = m[1].toLowerCase();
-  return `<span class="art ${a}">${a}</span>${esc(m[2])}`;
+// text in the learning language; gendered articles get a colour badge
+function targetHTML(t){
+  const map = ARTS[D().to], m = map && String(t).match(/^(\S+)\s+(.+)$/);
+  const g = m && map[m[1].toLowerCase()];
+  return g ? `<span class="art g-${g}">${esc(m[1])}</span>${esc(m[2])}` : esc(t);
 }
+const lenCat = t => t.length > 40 ? 'l' : t.length > 18 ? 'm' : 's';
 
-function syncDeck(){
-  const map = new Map(cards.map(c => [c.id, c]));
-  const kept = deck.filter(c => map.has(c.id)).map(c => map.get(c.id));
+function syncQueue(){
+  const map = new Map(D().cards.map(c => [c.id, c]));
+  const kept = queue.filter(c => map.has(c.id)).map(c => map.get(c.id));
   const have = new Set(kept.map(c => c.id));
-  deck = kept.concat(cards.filter(c => !have.has(c.id)));
-  if (idx >= deck.length) idx = Math.max(0, deck.length - 1);
+  queue = kept.concat(D().cards.filter(c => !have.has(c.id)));
+  if (idx >= queue.length) idx = Math.max(0, queue.length - 1);
 }
+function resetQueue(){ queue = D().cards.slice(); idx = 0; }
+
+function setTheme(){
+  const z = $('cardzone'), n = queue.length, cards = D().cards;
+  const col = i => PALETTE[Math.max(0, cards.findIndex(x => x.id === queue[mod(i, n)].id)) % PALETTE.length];
+  const a = n ? col(idx) : PALETTE[4], b = n ? col(idx + 1) : PALETTE[5], c = n ? col(idx + 2) : PALETTE[6];
+  z.style.setProperty('--ca', a[0]); z.style.setProperty('--cb', a[1]); z.style.setProperty('--ra', a[2]);
+  z.style.setProperty('--n1a', b[0]); z.style.setProperty('--n1b', b[1]);
+  z.style.setProperty('--n2a', c[0]); z.style.setProperty('--n2b', c[1]);
+}
+
 function renderCard(){
-  const n = deck.length, c = deck[idx], enFirst = prefs.dir === 'en';
+  const d = D(), n = queue.length, c = queue[idx], rev = !!d.rev;
   $('flip').classList.remove('flip'); flipped = false;
-  $('cDir').textContent = enFirst ? '🔁 EN → DE' : '🔁 DE → EN';
+  $('cDir').textContent = '⇄ ' + (rev ? `${L(d.to)[2]} → ${L(d.from)[2]}` : `${L(d.from)[2]} → ${L(d.to)[2]}`);
   $('deck').classList.toggle('single', n < 2);
-  $('fSay').classList.toggle('hidden', !hasTTS || enFirst || !n);
-  $('bSay').classList.toggle('hidden', !hasTTS || !enFirst || !n);
+  const canSay = hasTTS && !!L(d.to)[1] && n > 0;
+  $('fSay').classList.toggle('hidden', !(canSay && rev));      // the speaker sits on the face showing the learning language
+  $('bSay').classList.toggle('hidden', !(canSay && !rev));
+  setTheme();
   if (!n) {
-    $('cCount').textContent = 'No cards yet';
-    $('cBar').style.width = '0';
-    $('fLab').textContent = ''; $('fTxt').textContent = 'Add a card below ⬇️';
+    $('cCount').textContent = '0 cards'; $('cBar').style.width = '0';
+    $('fLab').textContent = ''; $('fTxt').textContent = 'No cards yet. Add some below ⬇️'; $('fTxt').dataset.len = 'm';
     $('bLab').textContent = ''; $('bTxt').textContent = '';
     return;
   }
   $('cCount').textContent = `${idx + 1} / ${n}`;
   $('cBar').style.width = ((idx + 1) / n * 100) + '%';
-  $('fLab').textContent = enFirst ? 'English' : 'Deutsch';
-  $('fTxt').innerHTML = enFirst ? esc(c.en) : deHTML(c.de);
-  $('bLab').textContent = enFirst ? 'Deutsch' : 'English';
-  $('bTxt').innerHTML = enFirst ? deHTML(c.de) : esc(c.en);
+  $('fLab').textContent = rev ? d.to : d.from;
+  $('bLab').textContent = rev ? d.from : d.to;
+  $('fTxt').innerHTML = rev ? targetHTML(c.l) : esc(c.p);  $('fTxt').dataset.len = lenCat(rev ? c.l : c.p);
+  $('bTxt').innerHTML = rev ? esc(c.p) : targetHTML(c.l);  $('bTxt').dataset.len = lenCat(rev ? c.p : c.l);
 }
 function flip(){
-  if (!deck.length) return;
+  if (!queue.length) return;
   flipped = !flipped; $('flip').classList.toggle('flip', flipped);
 }
-async function go(d){
-  if (!deck.length) return;
-  idx = mod(idx + d, deck.length);
+async function go(dir){
+  if (!queue.length) return;
+  idx = mod(idx + dir, queue.length);
   if (flipped) { flipped = false; $('flip').classList.remove('flip'); await sleep(220); }   // flip back before changing the text
   renderCard();
   const w = $('flip');
-  w.style.setProperty('--dx', (d > 0 ? 44 : -44) + 'px');
+  w.style.setProperty('--dx', (dir > 0 ? 44 : -44) + 'px');
   w.classList.remove('slide'); void w.offsetWidth; w.classList.add('slide');
 }
-function renderCardList(){
-  $('cTotal').textContent = `(${cards.length})`;
-  $('cList').innerHTML = cards.length
-    ? cards.map(c => `<div class="row2" data-id="${c.id}"><input class="en" value="${esc(c.en)}" placeholder="English" aria-label="English" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="de" value="${esc(c.de)}" placeholder="Deutsch" aria-label="Deutsch" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="icon del" aria-label="Delete">🗑</button></div>`).join('')
-    : '<p class="empty">No cards yet.</p>';
-}
-function cardsChanged(rerender = true){ saveAll(); syncDeck(); renderCardList(); if (rerender) renderCard(); }
 
-function addCard(en, de){
-  en = en.trim(); de = de.trim(); if (!en || !de) return false;
-  cards.push({id:uid(), en, de}); cardsChanged(); return true;
+// ----- deck & card management UI -----
+function fillLangSelects(){
+  const opts = LANGS.map(l => `<option>${l[0]}</option>`).join('');
+  $('dFrom').innerHTML = opts; $('dTo').innerHTML = opts;
+}
+function renderDeckUI(){
+  const d = D();
+  $('deckSel').innerHTML = store.decks.map(x => `<option value="${x.id}">${esc(x.name)}  ·  ${esc(L(x.from)[2])} → ${esc(L(x.to)[2])}</option>`).join('');
+  $('deckSel').value = d.id;
+  $('dName').value = d.name; $('dFrom').value = d.from; $('dTo').value = d.to;
+  $('cNewP').placeholder = d.from; $('cNewL').placeholder = d.to;
+}
+function renderCardList(){
+  const d = D();
+  $('cTotal').textContent = `(${d.cards.length})`;
+  $('cList').innerHTML = d.cards.length
+    ? d.cards.map(c => `<div class="row2" data-id="${c.id}"><input class="p" value="${esc(c.p)}" placeholder="${esc(d.from)}" aria-label="${esc(d.from)}" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="l" value="${esc(c.l)}" placeholder="${esc(d.to)}" aria-label="${esc(d.to)}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="icon del" aria-label="Delete">🗑</button></div>`).join('')
+    : '<p class="empty">No cards in this deck yet.</p>';
+}
+function cardsChanged(){ saveAll(); syncQueue(); renderCardList(); renderCard(); }
+function deckChanged(){ saveAll(); resetQueue(); renderDeckUI(); renderCardList(); renderCard(); }
+
+$('deckSel').addEventListener('change', e => { store.active = e.target.value; deckChanged(); });
+$('dName').addEventListener('change', e => { D().name = e.target.value.trim() || 'Untitled deck'; saveAll(); renderDeckUI(); });
+$('dFrom').addEventListener('change', e => { D().from = e.target.value; saveAll(); renderDeckUI(); renderCardList(); renderCard(); });
+$('dTo').addEventListener('change', e => { D().to = e.target.value; saveAll(); renderDeckUI(); renderCardList(); renderCard(); });
+$('dNew').addEventListener('click', () => {
+  const cur = D(), nd = {id:uid(), name:'New deck', from:cur.from, to:cur.to, rev:false, cards:[]};
+  store.decks.push(nd); store.active = nd.id; deckChanged();
+  toast('Deck created: name it above'); $('dName').focus(); $('dName').select();
+});
+armed($('dDel'), 'Delete deck', () => {
+  if (store.decks.length < 2) { toast('Keep at least one deck'); return; }
+  store.decks = store.decks.filter(x => x.id !== store.active); store.active = store.decks[0].id; deckChanged();
+});
+
+function addCard(p, l){
+  p = p.trim(); l = l.trim(); if (!p || !l) return false;
+  D().cards.push({id:uid(), p, l}); cardsChanged(); return true;
 }
 $('cAdd').addEventListener('click', () => {
-  if (!$('cNewEn').value.trim() || !$('cNewDe').value.trim()) { toast('Fill in both English and Deutsch'); return; }
-  addCard($('cNewEn').value, $('cNewDe').value);
-  $('cNewEn').value = ''; $('cNewDe').value = ''; $('cNewEn').focus();
+  if (!$('cNewP').value.trim() || !$('cNewL').value.trim()) { toast('Fill in both sides'); return; }
+  addCard($('cNewP').value, $('cNewL').value);
+  $('cNewP').value = ''; $('cNewL').value = ''; $('cNewP').focus();
 });
-$('cNewDe').addEventListener('keydown', e => { if (e.key === 'Enter') $('cAdd').click(); });
-$('cNewEn').addEventListener('keydown', e => { if (e.key === 'Enter') $('cNewDe').focus(); });
+$('cNewL').addEventListener('keydown', e => { if (e.key === 'Enter') $('cAdd').click(); });
+$('cNewP').addEventListener('keydown', e => { if (e.key === 'Enter') $('cNewL').focus(); });
 $('cBulkAdd').addEventListener('click', () => {
   let n = 0;
   $('cBulk').value.split('\n').forEach(line => {
     const m = line.trim().match(/^(.+?)\s*(?:=|\t|;|\s-\s|,)\s*(.+)$/);
-    if (m) { cards.push({id:uid(), en:m[1].trim(), de:m[2].trim()}); n++; }
+    if (m) { D().cards.push({id:uid(), p:m[1].trim(), l:m[2].trim()}); n++; }
   });
-  if (n) { $('cBulk').value = ''; cardsChanged(); toast(`${n} added`); } else toast('Use the format: English = Deutsch');
+  if (n) { $('cBulk').value = ''; cardsChanged(); toast(`${n} added`); } else toast('Use the format: word = translation');
 });
 $('cList').addEventListener('change', e => {
   const row = e.target.closest('.row2'); if (!row || e.target.tagName !== 'INPUT') return;
-  const c = cards.find(x => x.id === row.dataset.id); if (!c) return;
+  const c = D().cards.find(x => x.id === row.dataset.id); if (!c) return;
   const v = e.target.value.trim();
-  if (v) c[e.target.classList.contains('en') ? 'en' : 'de'] = v;
+  if (v) c[e.target.classList.contains('p') ? 'p' : 'l'] = v;
   cardsChanged();
 });
 $('cList').addEventListener('click', e => {
   const del = e.target.closest('.del'); if (!del) return;
   const id = del.closest('.row2').dataset.id;
-  cards = cards.filter(x => x.id !== id); cardsChanged();
+  D().cards = D().cards.filter(x => x.id !== id); cardsChanged();
 });
-$('cCopy').addEventListener('click', () => copyText(cards.map(c => `${c.en} = ${c.de}`).join('\n')));
-armed($('cClear'), 'Delete all', () => { cards = []; deck = []; idx = 0; cardsChanged(); });
+$('cCopy').addEventListener('click', () => copyText(D().cards.map(c => `${c.p} = ${c.l}`).join('\n')));
+armed($('cClear'), 'Delete all cards', () => { D().cards = []; queue = []; idx = 0; cardsChanged(); });
 
 $('cNext').addEventListener('click', () => go(1));
 $('cPrev').addEventListener('click', () => go(-1));
 $('cShuf').addEventListener('click', () => {
-  for (let i = deck.length - 1; i > 0; i--) { const j = rnd(i + 1); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  for (let i = queue.length - 1; i > 0; i--) { const j = rnd(i + 1); [queue[i], queue[j]] = [queue[j], queue[i]]; }
   idx = 0; renderCard(); toast('Shuffled 🔀');
 });
-$('cDir').addEventListener('click', () => { prefs.dir = prefs.dir === 'en' ? 'de' : 'en'; save('tk_prefs', prefs); renderCard(); });
-const sayCard = () => { if (deck[idx]) speak(deck[idx].de); };
+$('cDir').addEventListener('click', () => { D().rev = !D().rev; saveAll(); renderCard(); });
+const sayCard = () => { if (queue[idx]) speak(queue[idx].l); };
 $('fSay').addEventListener('click', sayCard);
 $('bSay').addEventListener('click', sayCard);
 
@@ -666,14 +788,15 @@ $('flip').addEventListener('pointerup', e => {
   else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) flip();
 });
 document.addEventListener('keydown', e => {
-  if ($('tab-cards').classList.contains('hidden') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if ($('tab-cards').classList.contains('hidden') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
   else if (e.key === ' ') { e.preventDefault(); flip(); }
 });
 
 // ---------- start ----------
-renderWheelUI(); renderCardList(); renderCard();
+fillLangSelects();
+renderWheelUI(); renderDeckUI(); renderCardList(); renderCard();
 showTab(['wheel','dice','cards'].includes(prefs.tab) ? prefs.tab : 'wheel');
 try { hasTTS && speechSynthesis.getVoices(); } catch(e) {}
 </script>
