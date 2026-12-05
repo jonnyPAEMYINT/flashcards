@@ -13,7 +13,7 @@
   :root{--bg:#14171f;--card:#1e2330;--ink:#eef0f6;--muted:#9aa2b6;--line:#2c3345;
   --accent:#7b9bff;--accent-ink:#0f1320;--good:#5fd18f;--goodbg:#173026;--bad:#ff8a80;--badbg:#3a1d1d;}
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
 body[data-tab="cards"]{background:
@@ -194,11 +194,11 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;padding:6px 0}
 .hin .add:active{transform:scale(.96)}
 .hprev{min-height:1.3em;font-size:.82rem;color:var(--muted);margin:4px 4px 4px}
 .hquick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
-.hquick button{min-height:36px;border:0;border-radius:99px;background:linear-gradient(135deg,rgba(31,166,90,.2),rgba(37,99,235,.2));color:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
-.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.pad button{min-height:44px;border:2px solid var(--line);background:var(--card);color:inherit;border-radius:12px;font-weight:800;font-size:1.25rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hquick button{min-height:40px;border:0;border-radius:99px;background:linear-gradient(135deg,rgba(31,166,90,.2),rgba(37,99,235,.2));color:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pad button{min-height:clamp(50px,7.4dvh,62px);border:2px solid var(--line);background:var(--card);color:inherit;border-radius:12px;font-weight:800;font-size:1.55rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pad button:active{transform:scale(.94)}
-.pad .u{background:linear-gradient(135deg,rgba(31,166,90,.22),rgba(37,99,235,.22));font-size:.95rem}
+.pad .u{background:linear-gradient(135deg,rgba(31,166,90,.22),rgba(37,99,235,.22));font-size:1.05rem}
 .pad .ok{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 .hprev.err{color:var(--bad);font-weight:600}
 .hchips{display:flex;gap:6px;margin:6px 0}
@@ -1061,6 +1061,14 @@ fillLangSelects();
 renderWheelUI(); renderDeckUI(); renderCardList(); renderCard();
 showTab(['wheel','dice','cards','hours'].includes(prefs.tab) ? prefs.tab : 'wheel');
 try { hasTTS && speechSynthesis.getVoices(); } catch(e) {}
+// stop iOS double-tap zoom (touch-action alone is ignored by some iOS versions)
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e => {
+  const n = Date.now();
+  if (n - lastTouchEnd < 350 && !e.target.closest('input,textarea,select')) e.preventDefault();
+  lastTouchEnd = n;
+}, {passive:false});
+document.addEventListener('gesturestart', e => e.preventDefault());
 </script>
 </body>
 </html>
